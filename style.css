@@ -660,4 +660,151 @@ button:disabled {
 
 .photo-credits a {
     color: #315C48;
+}/* UI・UXの改善 */
+
+/* ページ内の移動 */
+html {
+    scroll-behavior: smooth;
+}
+
+/* スポットカードのデザイン */
+.spot-card {
+    border-radius: 18px;
+    box-shadow: 0 4px 16px rgba(49, 92, 72, 0.06);
+}
+
+/* 地図の凡例 */
+.map-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background-color: #F8F5EE;
+    padding: 6px 10px;
+    border-radius: 20px;
+}
+
+/* ナビゲーション */
+.bottom-nav a {
+    margin: 0 3px;
+    padding: 12px 4px;
+    border-radius: 10px;
+}
+
+/* ページ内リンクの余白 */
+#map,
+#route-select,
+#category-filter,
+#coupon-list {
+    scroll-margin-top: 24px;
+}
+
+/* スマートフォン向けの改善 */
+@media (max-width: 600px) {
+
+    #spots > h1 {
+        margin: 12px 0 16px;
+    }
+
+    #spots > h2 {
+        margin: 12px 0 20px;
+    }
+
+    .mode-section,
+    .map-section,
+    .route-section {
+        padding: 16px;
+    }
+
+    .mode-section p {
+        font-size: 14px;
+        margin: 12px auto;
+    }
+
+    #locate-button {
+        width: 100%;
+        padding: 14px 12px;
+    }
+
+    #spot-list {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .spot-card {
+        padding: 16px;
+    }
+
+    .spot-card button {
+        width: 100%;
+    }
+
+    .spot-photo {
+        height: 200px;
+    }
+
+    .bottom-nav {
+        padding-top: 6px;
+        padding-bottom: calc(6px + env(safe-area-inset-bottom));
+    }
+
+    .bottom-nav a {
+        font-size: 12px;
+    }
+}
+
+/* アニメーションを減らす端末設定に対応 */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}/* アイコン付き下部ナビゲーション */
+
+.bottom-nav {
+    padding-top: 8px;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom));
+}
+
+.bottom-nav a,
+.bottom-nav button {
+    flex: 1;
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+
+    background-color: transparent;
+    color: #315C48;
+
+    border: none;
+    border-radius: 10px;
+
+    margin: 0 2px;
+    padding: 8px 2px;
+
+    font-size: 11px;
+    font-weight: bold;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* ナビゲーションのアイコン */
+
+.bottom-nav svg {
+    width: 23px;
+    height: 23px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ボタンに触れたときの背景 */
+
+.bottom-nav a:hover,
+.bottom-nav button:hover {
+    background-color: #E3EDDF;
 }

@@ -812,4 +812,16 @@ document.getElementById("stamp-mode")
 document.getElementById("reset-button")
     .addEventListener("click", function () {
         modeVersion++;
+    });// ナビゲーションからホームに戻る
+
+document.getElementById("nav-home")
+    .addEventListener("click", function () {
+
+        document.getElementById("back-button").click();
+
+        window.scrollTo({
+            top: 0,
+            behavior: "instant"
+        });
+
     });
