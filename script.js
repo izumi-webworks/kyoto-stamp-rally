@@ -163,11 +163,21 @@ function updateProgress() {
                 : "coupon-card locked";
 
         card.innerHTML = `
-            <p>スタンプ${reward.required}個</p>
-            <h3>${reward.discount}% OFF</h3>
-            <p>${used ? "利用済み" :
-                unlocked ? "利用可能" : "未解放"}</p>
-        `;
+    <p class="coupon-label">模擬クーポン</p>
+
+    <p class="coupon-condition">
+        スタンプ${reward.required}個で解放
+    </p>
+
+    <h3 class="coupon-discount">
+        ${reward.discount}<span>% OFF</span>
+    </h3>
+
+    <p class="coupon-status">
+        ${used ? "利用済み" :
+          unlocked ? "利用可能" : "未解放"}
+    </p>
+`;
 
         // 利用済みの場合
         if (used) {
@@ -752,11 +762,12 @@ async function handleStamp(index, button) {
     }
 
     // 条件を満たした場合はスタンプを獲得
-    collectedStamps.add(index);
+collectedStamps.add(index);
 
-    saveStamps();
-    updateProgress();
-    renderRoute();
+saveStamps();
+updateProgress();
+renderRoute();
+showStampToast(index);
 
     const selectedCategory = document.querySelector(
         ".filter-button.active"
@@ -824,4 +835,37 @@ document.getElementById("nav-home")
             behavior: "instant"
         });
 
+    });// スタンプ獲得通知を表示する機能
+
+let stampToastTimer;
+
+function showStampToast(index) {
+
+    const toast = document.getElementById("stamp-toast");
+    const count = collectedStamps.size;
+
+    let message =
+        "✓ スタンプ獲得！\n" +
+        spots[index].name + "\n" +
+        "獲得スタンプ " + count + " / " + spots.length;
+
+    const reward = rewards.find(function (item) {
+        return item.required === count;
     });
+
+    if (reward) {
+        message +=
+            "\n" + reward.discount +
+            "% OFFの模擬特典が解放されました！";
+    }
+
+    toast.textContent = message;
+    toast.classList.add("show");
+
+    clearTimeout(stampToastTimer);
+
+    stampToastTimer = setTimeout(function () {
+        toast.classList.remove("show");
+        toast.textContent = "";
+    }, 3000);
+}

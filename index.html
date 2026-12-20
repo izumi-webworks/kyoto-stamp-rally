@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>京めぐり</title>
+    <title>京めぐり</title><link rel="icon" type="image/svg+xml" href="favicon.svg">
    <link rel="stylesheet"
       href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"> <link rel="stylesheet" href="style.css">
 </head>
@@ -65,7 +65,49 @@
 
     </div>
 
-    <p class="prototype-note">
+    <!-- スタンプラリーの参加方法 -->
+
+<section class="how-to-section">
+
+    <h2>京めぐりの楽しみ方</h2>
+
+    <div class="how-to-grid">
+
+        <article class="how-to-card">
+            <span class="how-to-number">STEP 01</span>
+            <h3>探す</h3>
+            <p>
+                地図やおすすめルートから、
+                気になるスポットを見つけよう。
+            </p>
+        </article>
+
+        <article class="how-to-card">
+            <span class="how-to-number">STEP 02</span>
+            <h3>巡る</h3>
+            <p>
+                京都の街を歩きながら、
+                デジタルスタンプを集めよう。
+            </p>
+        </article>
+
+        <article class="how-to-card">
+            <span class="how-to-number">STEP 03</span>
+            <h3>楽しむ</h3>
+            <p>
+                スタンプを集めて、
+                模擬クーポンを解放しよう。
+            </p>
+        </article>
+
+    </div>
+
+    <p class="home-demo-guide">
+        現地に行かなくても、
+        デモモードでスタンプラリーを体験できます。
+    </p>
+
+</section><p class="prototype-note">
         
        大学のゼミ研究をもとに個人で制作した非公式の試作サービスです。
 掲載店舗・施設との提携は行っていません。
@@ -121,7 +163,10 @@
         <span>特典</span>
     </a>
 
-</nav>
+</nav><!-- スタンプ獲得通知 -->
+<div id="stamp-toast"
+     role="status"
+     aria-live="polite"></div>
 
         <!-- 利用モードの選択 -->
 <div class="mode-section">

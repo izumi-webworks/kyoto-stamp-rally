@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 64 64">
+
+    <!-- 深緑の背景 -->
+    <rect width="64" height="64"
+          rx="14" fill="#315C48"/>
+
+    <!-- 生成り色の京都の塔 -->
+    <g fill="#F8F5EE">
+
+        <rect x="25" y="9" width="3"
+              height="13" rx="1.5"/>
+
+        <rect x="22" y="13" width="9" height="2"/>
+        <rect x="22" y="17" width="9" height="2"/>
+
+        <path d="M26.5 19
+                 Q18 29 10 27
+                 Q13 33 26.5 32
+                 Q40 33 43 27
+                 Q35 29 26.5 19Z"/>
+
+        <rect x="19" y="31" width="15" height="21"/>
+
+        <path d="M26.5 30
+                 Q16 40 7 38
+                 Q10 44 26.5 43
+                 Q43 44 46 38
+                 Q37 40 26.5 30Z"/>
+
+        <path d="M26.5 41
+                 Q14 51 4 49
+                 Q8 56 26.5 55
+                 Q45 56 49 49
+                 Q39 51 26.5 41Z"/>
+
+        <rect x="14" y="54" width="25" height="5"/>
+
+    </g>
+
+    <!-- 金色の位置ピン -->
+    <path d="M47 6
+             A10 10 0 0 1 57 16
+             C57 23 47 31 47 31
+             C47 31 37 23 37 16
+             A10 10 0 0 1 47 6Z"
+          fill="#D6C391"
+          stroke="#315C48"
+          stroke-width="1.5"/>
+
+    <circle cx="47" cy="16" r="4"
+            fill="#315C48"/>
+
+</svg>
