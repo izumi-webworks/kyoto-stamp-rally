@@ -462,8 +462,8 @@ const spotCoordinates = [
 // ジャンル別のマーカー色
 const mapColors = {
     "観光": "#315C48",
-    "グルメ": "#D97706",
-    "ショッピング": "#7C3AED"
+    "グルメ": "#B17A3F",
+    "ショッピング": "#887194"
 };
 
 // 地図の管理
@@ -531,17 +531,17 @@ function initializeMap() {
         {
             name: "清水寺（スタート地点）",
             coordinates: [34.994814, 135.784974],
-            color: "#B94A3D"
+            color: "#A34F55"
         },
         {
             name: "京阪 清水五条駅",
             coordinates: [34.996131, 135.768674],
-            color: "#2563EB"
+            color: "#495B78"
         },
         {
             name: "馬町バス停",
             coordinates: [34.992616, 135.774858],
-            color: "#2563EB"
+            color: "#495B78"
         }
     ];
 
@@ -644,13 +644,13 @@ function showCurrentLocation(position, moveMap = false) {
         radius: 9,
         color: "#FFFFFF",
         weight: 3,
-        fillColor: "#0088FF",
+        fillColor: "#4389A5",
         fillOpacity: 1
     }).addTo(kyotoMap).bindPopup("現在地");
 
     accuracyCircle = L.circle([lat, lon], {
         radius: accuracy,
-        color: "#0088FF",
+        color: "#4389A5",
         fillOpacity: 0.12
     }).addTo(kyotoMap);
 
