@@ -1,0 +1,663 @@
+
+/* サイト全体の設定 */
+body {
+    background-color: #F8F5EE;
+    color: #333333;
+    font-family: "Yu Gothic", sans-serif;
+    text-align: center;
+    margin: 0;
+    padding: 60px 24px;
+}
+
+/* サービス名 */
+h1 {
+    color: #315C48;
+    font-size: 36px;
+    letter-spacing: 5px;
+    margin-bottom: 40px;
+}
+
+/* キャッチコピー */
+h2 {
+    color: #315C48;
+    font-size: 28px;
+    line-height: 1.6;
+}
+
+/* 説明文 */
+p {
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 500px;
+    margin: 24px auto;
+}
+
+/* スタートボタン */
+button {
+    background-color: #315C48;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 16px 32px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+/* マウスを重ねたときの色 */
+button:hover {
+    background-color: #244636;
+}
+
+/* スタンプの獲得状況 */
+.stamp-summary {
+    background-color: #315C48;
+    color: white;
+    border-radius: 12px;
+    padding: 20px;
+    max-width: 500px;
+    margin: 24px auto;
+    font-weight: bold;
+}
+
+/* スポット一覧 */
+#spot-list {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit, minmax(230px, 1fr)
+    );
+    gap: 16px;
+    max-width: 850px;
+    margin: 30px auto;
+}
+
+/* スポット紹介カード */
+.spot-card {
+    background-color: white;
+    border: 1px solid #E2DED4;
+    border-radius: 12px;
+    padding: 24px 16px;
+}
+
+/* ジャンル表示 */
+.category {
+    color: #B94A3D;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* 獲得済みボタン */
+button:disabled {
+    background-color: #C5CCC6;
+    color: #315C48;
+    cursor: default;
+}
+/* 特典表示エリア */
+.coupon-section {
+    max-width: 850px;
+    margin: 30px auto;
+}
+
+/* クーポン一覧 */
+#coupon-list {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+/* クーポンカード */
+.coupon-card {
+    border-radius: 12px;
+    padding: 16px 8px;
+    border: 1px solid #D8D8D8;
+}
+
+/* 解放済みクーポン */
+.coupon-card.unlocked {
+    background-color: #E3EDDF;
+    border: 2px solid #315C48;
+    color: #315C48;
+}
+
+/* 未解放クーポン */
+.coupon-card.locked {
+    background-color: #EAEAEA;
+    color: #777777;
+}
+
+.coupon-card h3 {
+    font-size: 22px;
+    margin: 12px 0;
+}
+
+.coupon-card p {
+    font-size: 12px;
+    margin: 8px 0;
+}
+
+/* 模擬特典についての注意書き */
+.demo-note {
+    font-size: 12px;
+    color: #777777;
+}
+
+/* リセットボタン */
+.reset-button {
+    background-color: transparent;
+    color: #777777;
+    border: 1px solid #AAAAAA;
+    font-size: 12px;
+    padding: 8px 16px;
+}
+
+.reset-button:hover {
+    background-color: #EEEEEE;
+}/* ジャンル別フィルター */
+#category-filter {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 32px auto 16px;
+}
+
+.filter-button {
+    background-color: white;
+    color: #315C48;
+    border: 1px solid #315C48;
+    padding: 10px 18px;
+    font-size: 13px;
+    margin-top: 0;
+}
+
+.filter-button.active,
+.filter-button:hover {
+    background-color: #315C48;
+    color: white;
+}
+
+/* スポット写真 */
+.spot-photo {
+    position: relative;
+    height: 180px;
+    background-color: #E3E8DF;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #777777;
+    margin-bottom: 16px;
+}
+
+.spot-photo img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* スポットの紹介文 */
+.spot-description {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #555555;
+    min-height: 48px;
+}/* おすすめルート表示エリア */
+.route-section {
+    max-width: 650px;
+    margin: 40px auto;
+    background-color: white;
+    border: 1px solid #E2DED4;
+    border-radius: 16px;
+    padding: 24px;
+}
+
+/* コース選択欄 */
+#route-select {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #315C48;
+    border-radius: 8px;
+    background-color: #F8F5EE;
+    color: #315C48;
+    font-size: 15px;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+/* ルートの進捗 */
+.route-progress {
+    color: #315C48;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+/* 出発地点 */
+.route-start {
+    background-color: #315C48;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* 訪問スポット一覧 */
+.route-list {
+    border-left: 3px solid #B9C8BB;
+    margin: 0 0 0 20px;
+    padding: 12px 0 12px 24px;
+    text-align: left;
+}
+
+/* 各スポット */
+.route-stop {
+    padding: 16px 0;
+    border-bottom: 1px solid #EEEEEE;
+}
+
+/* 訪問状況 */
+.route-status {
+    display: block;
+    color: #315C48;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+/* 終着地点 */
+.route-goal {
+    background-color: #E3EDDF;
+    color: #315C48;
+    padding: 16px;
+    border-radius: 8px;
+}
+
+.route-goal p {
+    font-size: 13px;
+    margin: 8px auto 0;
+}
+
+/* スポット一覧へのリンク */
+.route-link {
+    display: inline-block;
+    background-color: #315C48;
+    color: white;
+    border-radius: 20px;
+    padding: 12px 24px;
+    margin-top: 20px;
+    text-decoration: none;
+    font-size: 14px;
+}/* 地図の表示エリア */
+.map-section {
+    max-width: 850px;
+    margin: 40px auto;
+    background-color: white;
+    border: 1px solid #E2DED4;
+    border-radius: 16px;
+    padding: 20px;
+}
+
+/* 地図本体 */
+#map {
+    width: 100%;
+    height: 380px;
+    border-radius: 12px;
+    background-color: #E5EAE3;
+}
+
+/* 地図の凡例 */
+.map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+    font-size: 12px;
+}
+
+/* 地図内の紹介文 */
+.leaflet-popup-content p {
+    font-size: 13px;
+    margin: 8px 0;
+    text-align: left;
+}/* 利用モードの設定エリア */
+.mode-section {
+    max-width: 550px;
+    margin: 24px auto;
+    background-color: white;
+    border: 1px solid #E2DED4;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.mode-section label {
+    display: block;
+    color: #315C48;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+#stamp-mode {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #315C48;
+    border-radius: 8px;
+    background-color: #F8F5EE;
+    color: #315C48;
+    font-size: 15px;
+}
+
+#gps-status {
+    font-size: 13px;
+    color: #315C48;
+}/* 利用済みクーポン */
+.coupon-card.used {
+    background-color: #EAEAEA;
+    color: #777777;
+    border: 1px solid #AAAAAA;
+}
+
+/* クーポン利用ボタン */
+.coupon-card summary {
+    background-color: #315C48;
+    color: white;
+    padding: 12px 8px;
+    border-radius: 8px;
+    margin-top: 15px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* クーポン利用フォーム */
+.coupon-form {
+    text-align: left;
+    margin-top: 15px;
+    font-size: 13px;
+}
+
+/* 店舗選択欄 */
+.coupon-form select {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 15px;
+    border: 1px solid #315C48;
+    border-radius: 8px;
+    background-color: white;
+    box-sizing: border-box;
+}
+
+/* SNS確認欄 */
+.sns-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.6;
+}
+
+.sns-check input {
+    accent-color: #315C48;
+    flex-shrink: 0;
+}
+
+/* 模擬利用ボタン */
+.coupon-form button {
+    width: 100%;
+    font-size: 13px;
+    padding: 12px;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 600px) {
+    #coupon-list {
+        grid-template-columns: 1fr;
+    }
+}/* ナビゲーションメニュー */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1100;
+
+    display: flex;
+    justify-content: space-around;
+
+    background-color: #FFFFFF;
+    border-top: 1px solid #E2DED4;
+
+    padding: 16px 4px;
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+
+    box-shadow: 0 -3px 15px rgba(0, 0, 0, 0.06);
+}
+
+/* ナビゲーションの各項目 */
+.bottom-nav a {
+    flex: 1;
+    text-decoration: none;
+    color: #315C48;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 8px 0;
+}
+
+.bottom-nav a:hover {
+    background-color: #E3EDDF;
+    border-radius: 8px;
+}
+
+/* 画面下部に余白を確保 */
+#spots {
+    padding-bottom: 100px;
+}
+
+/* スタンプの進捗バー */
+#stamp-progress {
+    display: block;
+    width: 100%;
+    height: 12px;
+    margin-top: 15px;
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    appearance: none;
+    background-color: #567D69;
+}
+
+#stamp-progress::-webkit-progress-bar {
+    background-color: #567D69;
+}
+
+#stamp-progress::-webkit-progress-value {
+    background-color: #D6C391;
+    border-radius: 20px;
+}
+
+#stamp-progress::-moz-progress-bar {
+    background-color: #D6C391;
+    border-radius: 20px;
+}
+
+/* スマートフォンでの余白調整 */
+@media (max-width: 600px) {
+    body {
+        padding: 24px 16px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    #map {
+        height: 320px;
+    }
+}/* トップページ */
+#home {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* サービス名 */
+.home-header {
+    text-align: left;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #D8D2C4;
+}
+
+.home-header h1 {
+    margin: 0;
+    font-family: "Yu Mincho", serif;
+    font-size: 38px;
+    letter-spacing: 6px;
+}
+
+.home-header span {
+    color: #666666;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+/* トップページのメイン部分 */
+.home-hero {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    align-items: center;
+    gap: 48px;
+    padding: 50px 0;
+}
+
+/* メインメッセージ */
+.hero-content {
+    text-align: left;
+}
+
+.hero-area {
+    color: #806B40;
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin: 0 0 20px;
+}
+
+.hero-content h2 {
+    font-family: "Yu Mincho", serif;
+    font-size: clamp(30px, 3.8vw, 50px);
+    font-weight: bold;
+    line-height: 1.7;
+    margin: 0 0 24px;
+}
+
+.hero-description {
+    color: #666666;
+    font-size: 15px;
+    line-height: 2.2;
+    margin: 0;
+}
+
+#start-button {
+    padding: 20px 32px;
+    margin-top: 30px;
+    box-shadow: 0 5px 15px rgba(49, 92, 72, 0.15);
+}
+
+.hero-note {
+    font-size: 13px;
+    color: #666666;
+    margin: 16px 0 0;
+}
+
+/* 京都の写真 */
+.hero-figure {
+    margin: 0;
+}
+
+.hero-figure img {
+    display: block;
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 120px 120px 16px 16px;
+}
+
+.hero-figure figcaption {
+    font-size: 10px;
+    color: #777777;
+    text-align: right;
+    margin-top: 10px;
+}
+
+.hero-figure a {
+    color: #315C48;
+}
+
+/* 試作サービスの注意事項 */
+.prototype-note {
+    font-size: 12px;
+    color: #777777;
+    max-width: 650px;
+    border-top: 1px solid #D8D2C4;
+    padding-top: 20px;
+}
+
+/* スマートフォン対応 */
+@media (max-width: 700px) {
+
+    .home-header h1 {
+        font-size: 30px;
+    }
+
+    .home-hero {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 24px 0;
+    }
+
+    .hero-content {
+        text-align: center;
+    }
+
+    .hero-figure {
+        grid-row: 1;
+    }
+
+    .hero-figure img {
+        height: 280px;
+        border-radius: 80px 80px 12px 12px;
+    }
+
+    .hero-figure figcaption {
+        text-align: center;
+    }
+
+    .hero-description {
+        margin: 0 auto;
+    }
+
+    #start-button {
+        width: 100%;
+    }
+}/* 掲載写真の出典 */
+.photo-credits {
+    max-width: 850px;
+    margin: 24px auto;
+    font-size: 12px;
+    color: #777777;
+}
+
+.photo-credits summary {
+    cursor: pointer;
+}
+
+.photo-credits p {
+    font-size: 12px;
+    margin: 10px auto;
+}
+
+.photo-credits a {
+    color: #315C48;
+}

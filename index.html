@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>京めぐり</title>
+   <link rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"> <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ホーム画面 -->
+   <section id="home">
+
+    <header class="home-header">
+        <h1>京めぐり</h1>
+        <span>KYOTO STAMP RALLY</span>
+    </header>
+
+    <div class="home-hero">
+
+        <div class="hero-content">
+
+            <p class="hero-area">京都・東山エリア</p>
+
+            <h2>
+                まだ知らない京都に、<br>
+                出会う旅。
+            </h2>
+
+            <p class="hero-description">
+                有名な観光地から、少し足を延ばして。<br>
+                歴史ある街並み、隠れ家的なカフェ、
+                京都ならではのお店を巡る旅へ。
+            </p>
+
+            <button id="start-button">
+                スタンプラリーを始める →
+            </button>
+
+            <p class="hero-note">
+                全9スポット・3つの特典
+            </p>
+
+        </div>
+
+        <figure class="hero-figure">
+
+            <img src="images/kyoto.jpg"
+                alt="京都東山の街並みと八坂の塔">
+
+            <figcaption>
+                Photo:
+                <a href="https://commons.wikimedia.org/wiki/File:Kyoto_(16042885718).jpg">
+                    Moyan Brenn
+                </a> /
+                <a href="https://creativecommons.org/licenses/by/2.0/">
+                    CC BY 2.0
+                </a>
+                （表示時にトリミング）
+            </figcaption>
+
+        </figure>
+
+    </div>
+
+    <p class="prototype-note">
+        
+       大学のゼミ研究をもとに個人で制作した非公式の試作サービスです。
+掲載店舗・施設との提携は行っていません。
+クーポンは模擬特典であり、実際の店舗では利用できません。
+    </p>
+
+</section>
+
+    <!-- スポット一覧画面 -->
+    <section id="spots" hidden>
+        <h1>京めぐり</h1>
+        <h2>スポットを探す</h2><!-- ナビゲーションメニュー -->
+<nav class="bottom-nav">
+    <a href="#map">地図</a>
+    <a href="#route-select">ルート</a>
+    <a href="#category-filter">スポット</a>
+    <a href="#coupon-list">特典</a>
+</nav>
+
+        <!-- 利用モードの選択 -->
+<div class="mode-section">
+    <label for="stamp-mode">利用モード</label>
+
+    <select id="stamp-mode">
+        <option value="demo">デモモード</option>
+        <option value="gps">GPSモード（現地利用）</option>
+    </select>
+
+    <p id="mode-description">
+        デモモード：現地に行かずに操作を体験できます。
+    </p>
+
+    <button id="locate-button">
+        現在地を地図に表示する
+    </button>
+
+    <p id="gps-status"></p>
+</div>
+
+        <div class="stamp-summary">
+    獲得スタンプ
+    <span id="stamp-count">0</span> / 9
+
+    <progress
+        id="stamp-progress"
+        value="0"
+        max="9"
+        aria-label="スタンプ獲得状況">
+    </progress>
+</div>
+
+       <!-- クーポン・特典画面 -->
+<div class="coupon-section">
+    <h2>獲得できる特典</h2>
+
+    <p id="next-reward"></p>
+
+    <div id="coupon-list"></div>
+
+    <p class="demo-note">
+        クーポンは試作品用の模擬特典です。
+        実際の店舗では利用できません。
+    </p>
+</div>
+
+<button id="reset-button" class="reset-button">
+    デモデータをリセット
+</button> <!-- マップ画面 -->
+<section class="map-section">
+    <h2>周辺マップ</h2>
+
+    <p>清水寺周辺のスポットと交通機関を確認しよう。</p>
+
+    <div id="map"></div>
+
+    <div class="map-legend">
+        <span>🟢 観光</span>
+        <span>🟠 グルメ</span>
+        <span>🟣 ショッピング</span>
+        <span>🔵 交通機関</span>
+        <span>🔴 出発地点</span>
+    </div>
+
+    <p id="map-status" class="demo-note"></p>
+
+    <p class="demo-note">
+        
+        地点の位置は現地検証時に調整します。
+    </p>
+
+    <p class="demo-note">
+        座標出典：CODH『日本歴史地名大系』、Yahoo!マップ
+        施設・地点項目データセット（CC BY 4.0）、
+        OpenStreetMap、Mapion等
+    </p>
+</section><!-- おすすめ周遊ルート -->
+<section class="route-section">
+    <h2>おすすめ周遊ルート</h2>
+
+    <p>あなたの興味に合った京都の楽しみ方を見つけよう。</p>
+
+    <select id="route-select">
+        <option value="0">京都の歴史・文化コース</option>
+        <option value="1">陶芸・カフェコース</option>
+        <option value="2">お土産・グルメコース</option>
+    </select>
+
+    <div id="route-detail"></div>
+
+    <p class="demo-note">
+        ルートは試作品用の候補です。
+    </p>
+</section><!-- ジャンル別の絞り込み -->
+<div id="category-filter">
+    <button class="filter-button active"
+        data-category="すべて">すべて</button>
+
+    <button class="filter-button"
+        data-category="観光">観光</button>
+
+    <button class="filter-button"
+        data-category="グルメ">グルメ</button>
+
+    <button class="filter-button"
+        data-category="ショッピング">ショッピング</button>
+</div><div id="spot-list"></div><details class="photo-credits">
+    <summary>掲載写真の出典</summary>
+
+    <p>
+        六波羅蜜寺：
+        <a href="https://commons.wikimedia.org/wiki/File:Rokuharamitsuji_Kyoto01n4592.jpg">
+            663highland
+        </a> /
+        <a href="https://creativecommons.org/licenses/by/2.5/">
+            CC BY 2.5
+        </a>
+    </p>
+
+    <p>
+        若宮八幡宮社：
+        <a href="https://commons.wikimedia.org/wiki/File:若宮八幡宮_-_本殿.jpg">
+            Cakoko23
+        </a> /
+        <a href="https://creativecommons.org/licenses/by-sa/4.0/">
+            CC BY-SA 4.0
+        </a>
+    </p>
+
+    <p>
+        河井寛次郎記念館：
+        <a href="https://commons.wikimedia.org/wiki/File:河井寛次郎記念館_-_panoramio.jpg">
+            kajikawa
+        </a> /
+        <a href="https://creativecommons.org/licenses/by/3.0/">
+            CC BY 3.0
+        </a>
+    </p>
+
+    <p>写真は表示時にトリミングしています。</p>
+
+</details>
+
+        <button id="back-button">
+            ホームに戻る
+        </button>
+    </section>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="script.js"></script>
+</body>
+</html>
