@@ -482,100 +482,74 @@ let kyotoMap = null;
 // 地図を表示する
 function initializeMap() {
     if (kyotoMap) {
-        kyotoMap.invalidateSize();
+        kyotoMap.resize();
         return;
     }
-
     const mapStatus = document.getElementById("map-status");
-
-    if (typeof L === "undefined") {
-        mapStatus.textContent =
-            "地図を読み込めませんでした。通信環境を確認してください。";
+    if (typeof maplibregl === "undefined") {
+        mapStatus.textContent = "地図を読み込めませんでした。通信環境を確認してください。";
         return;
     }
+    try {
+        kyotoMap = new maplibregl.Map({
+            container: "map",
+            style: "https://tiles.openfreemap.org/styles/positron",
+            center: [135.776, 34.995],
+            zoom: 15,
+            maxPitch: 0
+        });
+    } catch (error) {
+        mapStatus.textContent = "地図を表示できませんでした。ブラウザの設定を確認してください。";
+        console.error(error);
+        return;
+    }
+    kyotoMap.addControl(new maplibregl.NavigationControl({showCompass: false}));
+    applyKyomeguriMapDesign(kyotoMap);
 
-    // 地図の中心位置と拡大率
-    kyotoMap = L.map("map").setView(
-        [34.995, 135.776], 15
-    );
-
-    // OpenStreetMapの地図を表示
-    L.tileLayer(
-        "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
-        {
-            maxZoom: 19,
-            attribution:
-                '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-        }
-    ).addTo(kyotoMap);
-
-    const mapPoints = [];
-
-    // スタンプ対象スポットを登録
+    const bounds = new maplibregl.LngLatBounds();
     spots.forEach(function (spot, index) {
         const coordinates = spotCoordinates[index];
-
-        if (!coordinates) {
-            return;
-        }
-
-        L.circleMarker(coordinates, {
-            radius: 9,
-            color: "#FFFFFF",
-            weight: 2,
-            fillColor: mapColors[spot.category],
-            fillOpacity: 1
-        })
-            .addTo(kyotoMap)
-            .bindPopup(
-                `<strong>${spot.name}</strong>
-                 <p>${spot.category}</p>
-                 <p>${spot.description}</p>`
-            );
-
-        mapPoints.push(coordinates);
+        if (!coordinates) return;
+        const lngLat = [coordinates[1], coordinates[0]];
+        addKyomeguriMarker(lngLat, mapColors[spot.category], 18, [
+            spot.name, spot.category, spot.description
+        ]);
+        bounds.extend(lngLat);
     });
-
-    // 清水寺と交通機関を登録
     const landmarks = [
-        {
-            name: "清水寺（スタート地点）",
-            coordinates: [34.994814, 135.784974],
-            color: "#A34F55"
-        },
-        {
-            name: "京阪 清水五条駅",
-            coordinates: [34.996131, 135.768674],
-            color: "#495B78"
-        },
-        {
-            name: "馬町バス停",
-            coordinates: [34.992616, 135.774858],
-            color: "#495B78"
-        }
+        {name: "清水寺（スタート地点）", coordinates: [34.994814, 135.784974], color: "#A34F55"},
+        {name: "京阪 清水五条駅", coordinates: [34.996131, 135.768674], color: "#495B78"},
+        {name: "馬町バス停", coordinates: [34.992616, 135.774858], color: "#495B78"}
     ];
-
     landmarks.forEach(function (place) {
-        L.circleMarker(place.coordinates, {
-            radius: 11,
-            color: "#FFFFFF",
-            weight: 2,
-            fillColor: place.color,
-            fillOpacity: 1
-        })
-            .addTo(kyotoMap)
-            .bindPopup(place.name);
-
-        mapPoints.push(place.coordinates);
+        const lngLat = [place.coordinates[1], place.coordinates[0]];
+        addKyomeguriMarker(lngLat, place.color, 22, [place.name]);
+        bounds.extend(lngLat);
     });
-
-    // 全スポットが見える範囲に調整
-    kyotoMap.fitBounds(mapPoints, {
-        padding: [30, 30]
+    kyotoMap.fitBounds(bounds, {padding: 36, maxZoom: 16, duration: 0});
+    mapStatus.textContent = "地図を読み込んでいます…";
+    kyotoMap.once("load", function () {
+        kyotoMap.resize();
+        mapStatus.textContent = "スタンプ対象9か所を地図に表示しています。";
     });
+}
 
-    mapStatus.textContent =
-        "スタンプ対象9か所を地図に表示しています。";
+function addKyomeguriMarker(lngLat, color, size, lines) {
+    const element = document.createElement("div");
+    element.className = "kyomeguri-map-dot";
+    element.style.backgroundColor = color;
+    element.style.width = size + "px";
+    element.style.height = size + "px";
+    const content = document.createElement("div");
+    lines.forEach(function (line, index) {
+        const item = document.createElement(index === 0 ? "strong" : "p");
+        item.textContent = line;
+        content.appendChild(item);
+    });
+    return new maplibregl.Marker({element: element})
+        .setLngLat(lngLat)
+        .setPopup(new maplibregl.Popup({offset: 16}).setDOMContent(content))
+        .addTo(kyotoMap);
 }
 
 // スタンプラリー開始時に地図を読み込む
@@ -630,43 +604,56 @@ function calculateDistance(lat1, lon1, lat2, lon2) {
 
 // 現在地を地図に表示
 function showCurrentLocation(position, moveMap = false) {
-    if (!kyotoMap) {
-        initializeMap();
-    }
-
-    if (!kyotoMap) {
-        return;
-    }
-
+    if (!kyotoMap) initializeMap();
+    if (!kyotoMap) return;
     const lat = position.coords.latitude;
     const lon = position.coords.longitude;
     const accuracy = position.coords.accuracy;
+    if (currentLocationMarker) currentLocationMarker.remove();
+    currentLocationMarker = addKyomeguriMarker([lon, lat], "#4389A5", 20, ["現在地"]);
+    accuracyCircle = createAccuracyGeoJSON(lat, lon, accuracy);
+    updateKyomeguriAccuracy();
+    if (moveMap) kyotoMap.jumpTo({center: [lon, lat], zoom: 16});
+}
 
-    if (currentLocationMarker) {
-        currentLocationMarker.remove();
+// Calculate a geodesic circle from the GPS accuracy in metres.
+function createAccuracyGeoJSON(lat, lon, accuracy) {
+    const radius = Math.max(0, Number.isFinite(accuracy) ? accuracy : 0);
+    const toRad = Math.PI / 180;
+    const phi = lat * toRad, lambda = lon * toRad, d = radius / 6371000;
+    const ring = [];
+    for (let i = 0; i < 64; i++) {
+        const bearing = i * 2 * Math.PI / 64;
+        const nextPhi = Math.asin(Math.sin(phi)*Math.cos(d) + Math.cos(phi)*Math.sin(d)*Math.cos(bearing));
+        const nextLambda = lambda + Math.atan2(Math.sin(bearing)*Math.sin(d)*Math.cos(phi), Math.cos(d)-Math.sin(phi)*Math.sin(nextPhi));
+        ring.push([nextLambda/toRad, nextPhi/toRad]);
     }
+    ring.push(ring[0].slice());
+    return {type: "Feature", properties: {}, geometry: {type: "Polygon", coordinates: [ring]}};
+}
 
-    if (accuracyCircle) {
-        accuracyCircle.remove();
+function updateKyomeguriAccuracy() {
+    if (!kyotoMap || !accuracyCircle) return;
+    if (!kyotoMap.isStyleLoaded()) {
+        kyotoMap.once("idle", updateKyomeguriAccuracy);
+        return;
     }
-
-    currentLocationMarker = L.circleMarker([lat, lon], {
-        radius: 9,
-        color: "#FFFFFF",
-        weight: 3,
-        fillColor: "#4389A5",
-        fillOpacity: 1
-    }).addTo(kyotoMap).bindPopup("現在地");
-
-    accuracyCircle = L.circle([lat, lon], {
-        radius: accuracy,
-        color: "#4389A5",
-        fillOpacity: 0.12
-    }).addTo(kyotoMap);
-
-    if (moveMap) {
-        kyotoMap.setView([lat, lon], 16);
+    const source = kyotoMap.getSource("kyomeguri-gps-accuracy");
+    if (source) {
+        source.setData(accuracyCircle);
+        return;
     }
+    kyotoMap.addSource("kyomeguri-gps-accuracy", {type: "geojson", data: accuracyCircle});
+    kyotoMap.addLayer({
+        id: "kyomeguri-gps-accuracy-fill", type: "fill",
+        source: "kyomeguri-gps-accuracy",
+        paint: {"fill-color": "#4389A5", "fill-opacity": 0.12}
+    });
+    kyotoMap.addLayer({
+        id: "kyomeguri-gps-accuracy-outline", type: "line",
+        source: "kyomeguri-gps-accuracy",
+        paint: {"line-color": "#4389A5", "line-width": 1.5}
+    });
 }
 
 // 現在地表示ボタン
